@@ -6,11 +6,11 @@ https://github.com/user-attachments/assets/dbfdcd9f-bf11-46da-903f-3f46d9893d4e
 
 ## Features
 
-- Generate GitHub URLs for selected code
+- Generate GitHub URLs for selected lines (visual mode)
+- Generate GitHub URLs for the current file (normal mode)
 - Support for both branch-based URLs and permalinks (commit-based)
 - Automatic clipboard copying
 - Supports both SSH and HTTPS git remote URLs
-- Visual mode commands
 
 ## Installation
 
@@ -27,21 +27,38 @@ Using [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ## Usage
 
-The plugin provides two main commands:
+The plugin provides four commands:
+
+### Line selection (visual mode)
 
 - `:GetGithubUrl` - Generate a branch-based URL for the selected lines
 - `:GetGithubPermalink` - Generate a permanent (commit-based) URL for the selected lines
 
+### File URL (normal mode)
+
+- `:GetGithubBranchFileUrl` - Generate a branch-based URL for the current file
+- `:GetGithubFilePermalink` - Generate a permanent (commit-based) URL for the current file
+
 ### Examples
 
-Branch-based URL:
+Branch-based URL (lines):
 ```
 https://github.com/username/repo/blob/main/file.txt#L1-L5
 ```
 
-Permalink:
+Permalink (lines):
 ```
 https://github.com/username/repo/blob/a1b2c3d4e5f6g7h8i9j0/file.txt#L1-L5
+```
+
+Branch-based file URL:
+```
+https://github.com/username/repo/blob/main/file.txt
+```
+
+File permalink:
+```
+https://github.com/username/repo/blob/a1b2c3d4e5f6g7h8i9j0/file.txt
 ```
 
 ## Configuration

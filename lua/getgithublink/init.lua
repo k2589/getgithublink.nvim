@@ -74,6 +74,27 @@ function M.get_github_url(use_permalink)
     print("GitHub URL copied to clipboard: " .. github_url)
 end
 
+function M.get_github_file_url(use_permalink)
+    local repo_url = get_git_remote_url()
+    local relative_path = get_relative_path()
+    local ref = use_permalink and get_current_commit() or get_current_branch()
+
+    if not repo_url or not relative_path or not ref then
+        print("Error: Could not get repository information")
+        return
+    end
+
+    local github_url = string.format(
+        "%s/blob/%s/%s",
+        repo_url,
+        ref,
+        relative_path
+    )
+
+    vim.fn.setreg('+', github_url)
+    print("GitHub URL copied to clipboard: " .. github_url)
+end
+
 function M.setup()
     vim.api.nvim_create_user_command('GetGithubUrl', function()
         M.get_github_url(false)
@@ -87,6 +108,18 @@ function M.setup()
     end, {
         range = true,
         desc = 'Get GitHub permalink for selected lines'
+    })
+
+    vim.api.nvim_create_user_command('GetGithubBranchFileUrl', function()
+        M.get_github_file_url(false)
+    end, {
+        desc = 'Get GitHub file URL using current branch'
+    })
+
+    vim.api.nvim_create_user_command('GetGithubFilePermalink', function()
+        M.get_github_file_url(true)
+    end, {
+        desc = 'Get GitHub file permalink using commit hash'
     })
 
 end
